@@ -1,0 +1,74 @@
+# Corry Blackburn — Industrial Design & Brand
+
+> Independent industrial designer and product consultant based in St. Louis, Missouri, with 15+ years of experience taking startups and legacy companies from zero to production across consumer electronics, outdoor & sporting goods, infant & juvenile products, drinkware, FDA-aligned medical enclosures, commercial equipment, and primary packaging.
+
+## Key Pages
+- [Portfolio Home](https://corryblackburn.github.io/CorryBlackburn-Design/): Selected case studies, capabilities, process, From the Bench studio archive, and project inquiry.
+- [Off the Clock — Field Notes](https://corryblackburn.github.io/CorryBlackburn-Design/off-the-clock.html): Practical notes on 3D printing, CMF specifications, KeyShot + AI visualization workflows, and hands-on builds.
+
+## Location & Reach
+- **Base:** St. Louis, Missouri, USA
+- **Manufacturing & Client Collaboration:** Startups and 100-year legacy companies across the United States, Asia, and India.
+
+## Core Services
+1. **Concept-to-CAD Product Design:** Customer insight, ergonomic research, concept sketching, 3D CAD surfacing (SolidWorks, Autodesk Fusion 360), CMF specifications (Pantone, RAL, Yick Sang, Moldtech), and DFM-aligned engineering handoff files.
+2. **In-House Prototyping & Validation:** Rapid FDM/SLA 3D printing, foam mockups, tolerance test rigs, and physical fit/ergonomic validation before hard tooling.
+3. **Brand Identity, Packaging & Renders:** Logo and identity systems, packaging dielines, photorealistic KeyShot studio renders, and AI-assisted campaign visuals.
+
+## Selected Case Studies
+
+### Caldwell — Hearing Protection Relaunch
+- **Category:** Industrial Design | **Client / Context:** Caldwell / American Outdoor Brands (Via Objex Design)
+- **Overview:** Following a major rebrand, Caldwell needed to evolve their flagship hearing protection to reflect their new visual identity.
+- **Challenge:** Update legacy earmuffs into a cohesive, tactical line that felt modern and matched the Caldwell 2.0 brand.
+- **Process:** Explored user patterns, client-driven features, battery door access, and CAD-driven artwork to refine fit and form.
+- **Outcome:** Delivered a refreshed, touch-tactical hearing protection lineup built around the new Caldwell visual identity.
+- **Deliverables:** Industrial Design, User Pattern Studies, Battery Door & CAD Artwork, Caldwell 2.0 Identity
+
+### Guardzilla — 180° Smart Home Security & Commercial Lineup
+- **Category:** Industrial Design | **Client / Context:** Flagship 2.0 (Via Objex Design)
+- **Overview:** As part of the original team that brought Guardzilla's first product to market, I served as the sole designer on their flagship relaunch and commercial lineup.
+- **Challenge:** Create a unique, on-trend security camera shape with no direct input from prior industrial styling—moving toward a playful, modern tech look.
+- **Process:** Developed sketches, part breakdowns, 3D-printed looks-like models, and sales samples—including magnetic mounting concepts and the 360° camera line.
+- **Outcome:** Delivered the relaunched Flagship 2.0 camera and the majority of Guardzilla's commercial security lineup ready for retail.
+- **Deliverables:** Industrial Design, Looks-Like Models, Part Breakdown, Sales Samples & 360° Line
+
+### Ninni Co. — Co-Molded Silicone Pacifier
+- **Category:** Industrial Design | **Client / Context:** St. Louis Founders (Via Objex Design)
+- **Overview:** Two St. Louis entrepreneurs set out to launch the most lifelike pacifier on the market. I shaped the design, ergonomics, and production execution.
+- **Challenge:** Turn a vetted concept into a modern, infant-safe pacifier that matched their brand vision and was ready for manufacturing.
+- **Process:** Combined market research and infant safety considerations with overmolded silicone studies and design-for-manufacturing refinement.
+- **Outcome:** Delivered a lifelike, production-ready pacifier that launched successfully and earned a Good Design Award.
+- **Deliverables:** Market Research, Infant Safety Focus, Design for Manufacturing, Modern Styling
+
+### Vidl Life — Ground-Up Drinkware & Brand Identity
+- **Category:** Brand & Visuals | **Client / Context:** Vidl Life (Via Objex Design)
+- **Overview:** St. Louis entrepreneur Rick Fessler and his team sought to bring their first drinkware product to market from the ground up.
+- **Challenge:** Translate an initial startup vision into a standout bottle, lid system, and cohesive brand identity in a crowded market.
+- **Process:** Paired market and product research with user workflow studies, size requirements, chug-cap lid design, color/finish exploration, and brand messaging.
+- **Outcome:** Created the refined product line and brand identity ready for launch.
+- **Deliverables:** Market & Product Research, Lid Design & Sizing, Color & Finish, Brand Messaging
+
+### Insera Therapeutics — CLEAR AP-90 Stroke Clot-Removal System
+- **Category:** Medical & Commercial | **Client / Context:** FDA-Aligned Medical Device (Via Objex Design)
+- **Overview:** Two doctors envisioned a faster, safer technique to remove brain clots. I designed the enclosure and visual language to meet FDA standards.
+- **Challenge:** Shape a modern medical enclosure and new brand identity that supported clear, high-stakes surgical workflows.
+- **Process:** Focused on ergonomics, user workflow, CLEAR logo development, sketch exploration, and physical enclosure prototypes.
+- **Outcome:** Delivered a clean, modern clinical enclosure and cohesive CLEAR AP-90 brand identity aligned with FDA standards.
+- **Deliverables:** Enclosure Industrial Design, CLEAR Logo Development, Ergonomics & Workflow, Modern Medical Look
+
+### Teeco Solutions — Teeco 2200 System Architecture
+- **Category:** Medical & Commercial | **Client / Context:** Teeco Solutions (Via Objex Design)
+- **Overview:** Tasked with redefining the Teeco 2200 system architecture to optimize tank placement, heater access, and overall workflow efficiency.
+- **Challenge:** Reorganize a large commercial washing system for easier operator access while giving it a cleaner, unified look.
+- **Process:** Conducted a thorough configuration review of tank, heater, and frame layouts alongside new guarding concepts and brand identity updates.
+- **Outcome:** Established a streamlined system layout and cohesive brand language for the Teeco 2200.
+- **Deliverables:** System Configuration Review, User Workflow, Tank & Heater Layout, New Brand Identity
+
+## Selected Brands & Partners (40+ Over 15+ Years)
+Colgate, AB InBev, Medtronic, bioMérieux, Redwood, SABRE, Dave Engineering Design Works, Insera Therapeutics, IDO3D, Lil' Fishys, TOMY, DEMA, Guardzilla, Knead Love, FabricWall, Caldwell, The Humane Society, Coinco, Pressure-Pro, Contico, Fisher-Price, Antennas Direct, Emerson, Ninni Co., Mark Andy, Hager, Netflix, Teeco Solutions, Intercard, Systematic Consulting Group, BacterioScan, Willert Home Products, Future of Play, WaveLynx, etrailer, Benton, BTBRV, Flint Hill Goods, Vidl Life, Birds of a Feather, Avenue Nutrition, Mod Furnishings, Retxil, Mid-Cities
+
+## Frequently Asked Questions
+- **How are projects quoted?** Project-specific milestone quoting rather than hourly rates, scoped after a discovery meeting covering every phase and deliverable.
+- **How are engineering & manufacturing handoffs handled?** DFM is completed as thoroughly as possible within in-house industrial design capabilities, partnering directly with client engineering teams or trusted mechanical/electrical engineers as needed.
+- **Do you work under an NDA?** Yes, mutual NDAs are signed prior to reviewing confidential CAD, prototypes, or roadmaps.
