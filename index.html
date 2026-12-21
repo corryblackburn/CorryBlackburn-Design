@@ -457,21 +457,36 @@
       transform: translateY(0);
     }
 
+  
+    /* Offset anchor targets for fixed 80px header */
+    section[id] {
+      scroll-margin-top: 5rem;
+    }
+
+    /* Smooth mobile drawer entrance */
+    @keyframes mobileDrawerDrop {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .mobile-drawer-open {
+      animation: mobileDrawerDrop 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
   </style>
 </head>
 <body class="bg-[#121316] text-zinc-100 antialiased selection:bg-[#ff1a75]/30 selection:text-white">
 
   <!-- ==================== FIXED HEADER ==================== -->
-  <header class="fixed top-0 inset-x-0 z-40 bg-[#121316]/85 backdrop-blur-md border-b border-white/10">
+  <header class="fixed top-0 inset-x-0 z-40 bg-[#121316]/90 backdrop-blur-md border-b border-white/10">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
       <!-- Brand Lockup -->
-      <button type="button" onclick="showView('portfolio'); window.scrollTo({top:0, behavior:'smooth'});" class="text-left group focus:outline-none">
+      <button type="button" onclick="closeMobileMenu(); showView('portfolio'); window.scrollTo({top:0, behavior:'smooth'});" class="text-left group focus:outline-none">
         <span class="block text-base sm:text-lg font-bold tracking-tight text-white group-hover:text-[#ff1a75] transition">Corry Blackburn</span>
         <span class="block font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#ff1a75]">Industrial Design &amp; Brand</span>
       </button>
 
       <!-- Desktop Navigation -->
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-300">
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-300">
         <a href="#work" onclick="showView('portfolio')" class="hover:text-white transition">Selected Work</a>
         <a href="#bench" onclick="showView('portfolio')" class="hover:text-white transition">From the Bench</a>
         <a href="#services" onclick="showView('portfolio')" class="hover:text-white transition">Services</a>
@@ -482,17 +497,64 @@
         </button>
       </nav>
 
-      <!-- Mobile Actions -->
-      <div class="flex md:hidden items-center gap-2">
-        <a href="off-the-clock.html" id="mobileViewToggle" class="px-3 py-2 rounded-full bg-white/10 text-zinc-200 text-xs font-mono">
-          Off the Clock
-        </a>
-        <button type="button" onclick="openProjectModal()" class="px-4 py-2 rounded-full bg-[#ff1a75] text-white text-xs font-semibold">
+      <!-- Mobile Actions (Contact + Hamburger) -->
+      <div class="flex md:hidden items-center gap-2.5">
+        <button type="button" onclick="closeMobileMenu(); openProjectModal();" class="px-4 py-2 rounded-full bg-[#ff1a75] hover:bg-[#e60f65] text-white text-xs font-semibold transition shadow-md shadow-[#ff1a75]/20">
           Contact
+        </button>
+        <button
+          type="button"
+          id="mobileMenuBtn"
+          onclick="toggleMobileMenu()"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileNavDrawer"
+          class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-zinc-100 flex items-center justify-center transition focus:outline-none focus:ring-2 focus:ring-[#ff1a75]/60"
+        >
+          <svg id="hamburgerIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="closeMenuIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6l-12 12" />
+          </svg>
         </button>
       </div>
     </div>
+
+    <!-- Mobile Dropdown Drawer -->
+    <div id="mobileNavDrawer" class="hidden md:hidden border-t border-white/10 bg-[#121316]/98 backdrop-blur-xl shadow-2xl">
+      <nav aria-label="Mobile navigation" class="px-5 py-4 space-y-1">
+        <a href="#work" onclick="closeMobileMenu()" class="flex items-center justify-between px-4 py-3 rounded-xl text-base font-medium text-zinc-200 hover:bg-white/5 hover:text-white transition">
+          <span>Selected Work</span>
+          <span class="font-mono text-xs text-zinc-500">01</span>
+        </a>
+        <a href="#bench" onclick="closeMobileMenu()" class="flex items-center justify-between px-4 py-3 rounded-xl text-base font-medium text-zinc-200 hover:bg-white/5 hover:text-white transition">
+          <span>From the Bench</span>
+          <span class="font-mono text-xs text-zinc-500">02</span>
+        </a>
+        <a href="#services" onclick="closeMobileMenu()" class="flex items-center justify-between px-4 py-3 rounded-xl text-base font-medium text-zinc-200 hover:bg-white/5 hover:text-white transition">
+          <span>Services</span>
+          <span class="font-mono text-xs text-zinc-500">03</span>
+        </a>
+        <a href="#about" onclick="closeMobileMenu()" class="flex items-center justify-between px-4 py-3 rounded-xl text-base font-medium text-zinc-200 hover:bg-white/5 hover:text-white transition">
+          <span>About</span>
+          <span class="font-mono text-xs text-zinc-500">04</span>
+        </a>
+        <a href="off-the-clock.html" onclick="closeMobileMenu()" class="flex items-center justify-between px-4 py-3 rounded-xl text-base font-medium text-zinc-200 hover:bg-white/5 hover:text-white transition">
+          <span>Off the Clock</span>
+          <span class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/10 text-[#ff1a75]">Blog</span>
+        </a>
+        <div class="pt-3 mt-2 border-t border-white/10">
+          <button type="button" onclick="closeMobileMenu(); openProjectModal();" class="w-full py-3.5 px-5 rounded-full bg-[#ff1a75] hover:bg-[#e60f65] text-white text-sm font-semibold transition shadow-lg shadow-[#ff1a75]/25">
+            Start a Project Conversation &rarr;
+          </button>
+        </div>
+      </nav>
+    </div>
   </header>
+
+  <!-- Mobile Menu Backdrop -->
+  <div id="mobileMenuBackdrop" onclick="closeMobileMenu()" class="hidden md:hidden fixed inset-0 top-20 z-30 bg-black/60 backdrop-blur-[2px]" aria-hidden="true"></div>
 
   <!-- ==================== MAIN PORTFOLIO VIEW ==================== -->
   <main id="portfolioView" class="pt-20">
@@ -1699,9 +1761,39 @@
       }
     }
 
+    // ---------- Mobile Navigation Drawer ----------
+    function toggleMobileMenu(forceOpen) {
+      const drawer = document.getElementById('mobileNavDrawer');
+      const backdrop = document.getElementById('mobileMenuBackdrop');
+      const btn = document.getElementById('mobileMenuBtn');
+      const openIcon = document.getElementById('hamburgerIcon');
+      const closeIcon = document.getElementById('closeMenuIcon');
+      if (!drawer || !btn) return;
+
+      const isCurrentlyOpen = !drawer.classList.contains('hidden');
+      const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : !isCurrentlyOpen;
+
+      drawer.classList.toggle('hidden', !shouldOpen);
+      drawer.classList.toggle('mobile-drawer-open', shouldOpen);
+      if (backdrop) backdrop.classList.toggle('hidden', !shouldOpen);
+      if (openIcon) openIcon.classList.toggle('hidden', shouldOpen);
+      if (closeIcon) closeIcon.classList.toggle('hidden', !shouldOpen);
+      btn.setAttribute('aria-expanded', String(shouldOpen));
+      btn.setAttribute('aria-label', shouldOpen ? 'Close navigation menu' : 'Open navigation menu');
+    }
+
+    function closeMobileMenu() {
+      toggleMobileMenu(false);
+    }
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 768) closeMobileMenu();
+    });
+
     // ---------- Escape Key Handling ----------
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        closeMobileMenu();
         closeLightbox();
         closeCaseStudyModal();
         closeProjectModal();

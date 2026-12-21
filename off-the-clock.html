@@ -78,25 +78,117 @@
   ]
 }
   </script>
-  <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     body { background-color: #121316; color: #f4f4f5; font-family: 'Inter', system-ui, sans-serif; }
+  
+    @keyframes mobileDrawerDrop {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .mobile-drawer-open {
+      animation: mobileDrawerDrop 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
   </style>
 </head>
 <body class="bg-[#121316] text-zinc-100 antialiased min-h-screen flex flex-col justify-between">
-  <header class="sticky top-0 z-40 bg-[#121316]/85 backdrop-blur-md border-b border-white/10">
-    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
-      <a href="index.html" class="text-base sm:text-lg font-bold tracking-tight text-white hover:text-[#ff1a75] transition">Corry Blackburn</a>
-      <div class="flex items-center gap-5 text-sm">
-        <a href="index.html#work" class="text-zinc-300 hover:text-white transition">Work</a>
-        <a href="index.html#bench" class="text-zinc-300 hover:text-white transition">From the Bench</a>
-        <a href="index.html" class="font-mono text-xs text-[#ff1a75] hover:underline">&larr; Portfolio</a>
+  <header class="sticky top-0 z-40 bg-[#121316]/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="index.html" class="text-left group focus:outline-none">
+        <span class="block text-base sm:text-lg font-bold tracking-tight text-white group-hover:text-[#ff1a75] transition">Corry Blackburn</span>
+        <span class="block font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#ff1a75]">Industrial Design &amp; Brand</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-300">
+        <a href="index.html#work" class="hover:text-white transition">Selected Work</a>
+        <a href="index.html#bench" class="hover:text-white transition">From the Bench</a>
+        <a href="index.html#services" class="hover:text-white transition">Services</a>
+        <a href="index.html#about" class="hover:text-white transition">About</a>
+        <span class="text-[#ff1a75] font-semibold">Off the Clock</span>
+        <a href="index.html#contact" class="px-5 py-2.5 rounded-full bg-[#ff1a75] hover:bg-[#e60f65] text-white font-semibold transition shadow-lg shadow-[#ff1a75]/20">
+          Start a Project
+        </a>
+      </nav>
+
+      <!-- Mobile Actions (Contact + Hamburger) -->
+      <div class="flex md:hidden items-center gap-2.5">
+        <a href="index.html#contact" class="px-4 py-2 rounded-full bg-[#ff1a75] hover:bg-[#e60f65] text-white text-xs font-semibold transition shadow-md shadow-[#ff1a75]/20">
+          Contact
+        </a>
+        <button
+          type="button"
+          id="mobileMenuBtn"
+          onclick="toggleMobileMenu()"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileNavDrawer"
+          class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-zinc-100 flex items-center justify-center transition focus:outline-none focus:ring-2 focus:ring-[#ff1a75]/60"
+        >
+          <svg id="hamburgerIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="closeMenuIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6l-12 12" />
+          </svg>
+        </button>
       </div>
     </div>
+
+    <!-- Mobile Dropdown Drawer -->
+    <div id="mobileNavDrawer" class="hidden md:hidden border-t border-white/10 bg-[#121316]/98 backdrop-blur-xl shadow-2xl">
+      <nav aria-label="Mobile navigation" class="px-5 py-4 space-y-1">
+        <a href="index.html" onclick="closeMobileMenu()" class="flex items-center justify-between px-4 py-3 rounded-xl text-base font-medium text-zinc-200 hover:bg-white/5 hover:text-white transition">
+          <span>&larr; Portfolio Home</span>
+          <span class="font-mono text-xs text-zinc-500">Top</span>
+        </a>
+        <a href="index.html#work" onclick="closeMobileMenu()" class="flex items-center justify-between px-4 py-3 rounded-xl text-base font-medium text-zinc-200 hover:bg-white/5 hover:text-white transition">
+          <span>Selected Work</span>
+          <span class="font-mono text-xs text-zinc-500">01</span>
+        </a>
+        <a href="index.html#bench" onclick="closeMobileMenu()" class="flex items-center justify-between px-4 py-3 rounded-xl text-base font-medium text-zinc-200 hover:bg-white/5 hover:text-white transition">
+          <span>From the Bench</span>
+          <span class="font-mono text-xs text-zinc-500">02</span>
+        </a>
+        <a href="index.html#services" onclick="closeMobileMenu()" class="flex items-center justify-between px-4 py-3 rounded-xl text-base font-medium text-zinc-200 hover:bg-white/5 hover:text-white transition">
+          <span>Services</span>
+          <span class="font-mono text-xs text-zinc-500">03</span>
+        </a>
+        <a href="index.html#about" onclick="closeMobileMenu()" class="flex items-center justify-between px-4 py-3 rounded-xl text-base font-medium text-zinc-200 hover:bg-white/5 hover:text-white transition">
+          <span>About</span>
+          <span class="font-mono text-xs text-zinc-500">04</span>
+        </a>
+        <div class="flex items-center justify-between px-4 py-3 rounded-xl text-base font-semibold text-[#ff1a75] bg-white/5">
+          <span>Off the Clock</span>
+          <span class="font-mono text-[10px] uppercase tracking-wider">Current</span>
+        </div>
+        <div class="pt-3 mt-2 border-t border-white/10">
+          <a href="index.html#contact" onclick="closeMobileMenu()" class="block text-center w-full py-3.5 px-5 rounded-full bg-[#ff1a75] hover:bg-[#e60f65] text-white text-sm font-semibold transition shadow-lg shadow-[#ff1a75]/25">
+            Start a Project Conversation &rarr;
+          </a>
+        </div>
+      </nav>
+    </div>
   </header>
+
+  <!-- Mobile Menu Backdrop -->
+  <div id="mobileMenuBackdrop" onclick="closeMobileMenu()" class="hidden md:hidden fixed inset-0 top-20 z-30 bg-black/60 backdrop-blur-[2px]" aria-hidden="true"></div>
 
   <main class="max-w-5xl mx-auto px-5 sm:px-8 py-16 sm:py-20 w-full flex-1">
     <p class="font-mono text-xs uppercase tracking-[0.22em] text-[#ff1a75] font-semibold mb-3">Off the Clock</p>
@@ -155,5 +247,27 @@
   <footer class="border-t border-white/15 bg-[#090a0d] py-8 text-center font-mono text-xs text-zinc-500">
     &copy; 2027 Corry Blackburn &mdash; Industrial Design &amp; Brand &middot; St. Louis, MO
   </footer>
+  <script>
+    function toggleMobileMenu(forceOpen) {
+      const drawer = document.getElementById('mobileNavDrawer');
+      const backdrop = document.getElementById('mobileMenuBackdrop');
+      const btn = document.getElementById('mobileMenuBtn');
+      const openIcon = document.getElementById('hamburgerIcon');
+      const closeIcon = document.getElementById('closeMenuIcon');
+      if (!drawer || !btn) return;
+      const isCurrentlyOpen = !drawer.classList.contains('hidden');
+      const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : !isCurrentlyOpen;
+      drawer.classList.toggle('hidden', !shouldOpen);
+      drawer.classList.toggle('mobile-drawer-open', shouldOpen);
+      if (backdrop) backdrop.classList.toggle('hidden', !shouldOpen);
+      if (openIcon) openIcon.classList.toggle('hidden', shouldOpen);
+      if (closeIcon) closeIcon.classList.toggle('hidden', !shouldOpen);
+      btn.setAttribute('aria-expanded', String(shouldOpen));
+      btn.setAttribute('aria-label', shouldOpen ? 'Close navigation menu' : 'Open navigation menu');
+    }
+    function closeMobileMenu() { toggleMobileMenu(false); }
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMobileMenu(); });
+    window.addEventListener('resize', () => { if (window.innerWidth >= 768) closeMobileMenu(); });
+  </script>
 </body>
 </html>
