@@ -989,21 +989,27 @@
         </p>
 
         <form id="projectInquiryForm" onsubmit="submitProjectForm(event)" class="space-y-4">
+          <!-- Hidden spam honeypot field (left empty by real visitors) -->
+          <div class="hidden" aria-hidden="true">
+            <label for="inqWebsite">Website</label>
+            <input id="inqWebsite" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label for="inqName" class="block font-mono text-[11px] uppercase tracking-wider text-zinc-400 mb-1.5">Name &amp; Company / Brand *</label>
-              <input id="inqName" type="text" required placeholder="Jane Doe — Acme Co." class="w-full rounded-xl bg-[#121316] border border-white/15 px-4 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-[#ff1a75] transition" />
+              <input id="inqName" name="name" type="text" required placeholder="Jane Doe — Acme Co." class="w-full rounded-xl bg-[#121316] border border-white/15 px-4 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-[#ff1a75] transition" />
             </div>
             <div>
               <label for="inqEmail" class="block font-mono text-[11px] uppercase tracking-wider text-zinc-400 mb-1.5">Email Address *</label>
-              <input id="inqEmail" type="email" required placeholder="you@company.com" class="w-full rounded-xl bg-[#121316] border border-white/15 px-4 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-[#ff1a75] transition" />
+              <input id="inqEmail" name="email" type="email" required placeholder="you@company.com" class="w-full rounded-xl bg-[#121316] border border-white/15 px-4 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-[#ff1a75] transition" />
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label for="inqScope" class="block font-mono text-[11px] uppercase tracking-wider text-zinc-400 mb-1.5">Project Type / Scope</label>
-              <select id="inqScope" class="w-full rounded-xl bg-[#121316] border border-white/15 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#ff1a75] transition">
+              <select id="inqScope" name="scope" class="w-full rounded-xl bg-[#121316] border border-white/15 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#ff1a75] transition">
                 <option>Industrial Design</option>
                 <option>Prototyping &amp; 3D Printing</option>
                 <option>Branding &amp; Visuals / Packaging</option>
@@ -1013,7 +1019,7 @@
             </div>
             <div>
               <label for="inqTimeline" class="block font-mono text-[11px] uppercase tracking-wider text-zinc-400 mb-1.5">Estimated Timeline</label>
-              <select id="inqTimeline" class="w-full rounded-xl bg-[#121316] border border-white/15 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#ff1a75] transition">
+              <select id="inqTimeline" name="timeline" class="w-full rounded-xl bg-[#121316] border border-white/15 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#ff1a75] transition">
                 <option>Immediate</option>
                 <option>1–3 Months</option>
                 <option>3+ Months</option>
@@ -1024,10 +1030,12 @@
 
           <div>
             <label for="inqBrief" class="block font-mono text-[11px] uppercase tracking-wider text-zinc-400 mb-1.5">Project Brief / Details *</label>
-            <textarea id="inqBrief" rows="4" required placeholder="Tell me about your product goals, constraints, target manufacturing volume, or any reference links..." class="w-full rounded-xl bg-[#121316] border border-white/15 px-4 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-[#ff1a75] transition resize-none"></textarea>
+            <textarea id="inqBrief" name="brief" rows="4" required placeholder="Tell me about your product goals, constraints, target manufacturing volume, or any reference links..." class="w-full rounded-xl bg-[#121316] border border-white/15 px-4 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-[#ff1a75] transition resize-none"></textarea>
           </div>
 
-          <button type="submit" class="w-full py-3.5 rounded-full bg-[#ff1a75] hover:bg-[#e60f65] text-white text-sm font-semibold transition shadow-lg shadow-[#ff1a75]/25">
+          <div id="inqError" role="alert" class="hidden rounded-xl bg-red-500/10 border border-red-500/30 px-4 py-3 text-xs text-red-200 leading-relaxed"></div>
+
+          <button id="inqSubmitBtn" type="submit" class="w-full py-3.5 rounded-full bg-[#ff1a75] hover:bg-[#e60f65] text-white text-sm font-semibold transition shadow-lg shadow-[#ff1a75]/25 disabled:opacity-60 disabled:cursor-not-allowed">
             Send Project Inquiry &rarr;
           </button>
         </form>
@@ -1713,9 +1721,21 @@
     }
 
     // ---------- Start a Project Pop-Up Modal ----------
+    const CONTACT_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyJsxjNhIPRReeUlwR4faUP_tRM2OnLhNpLgcZnyna2SEu-yY1xKrB8_1nUI20uqNJBTA/exec';
+
     function openProjectModal(prefillText = '') {
       document.getElementById('projectFormWrap').classList.remove('hidden');
       document.getElementById('projectSuccessWrap').classList.add('hidden');
+      const errBox = document.getElementById('inqError');
+      if (errBox) {
+        errBox.classList.add('hidden');
+        errBox.innerHTML = '';
+      }
+      const btn = document.getElementById('inqSubmitBtn');
+      if (btn) {
+        btn.disabled = false;
+        btn.innerHTML = 'Send Project Inquiry &rarr;';
+      }
       const brief = document.getElementById('inqBrief');
       if (brief && prefillText) brief.value = prefillText;
       document.getElementById('projectModal').classList.remove('hidden');
@@ -1727,11 +1747,63 @@
       document.body.style.overflow = '';
     }
 
-    function submitProjectForm(e) {
+    async function submitProjectForm(e) {
       e.preventDefault();
-      document.getElementById('projectFormWrap').classList.add('hidden');
-      document.getElementById('projectSuccessWrap').classList.remove('hidden');
-      document.getElementById('projectInquiryForm').reset();
+      const form = document.getElementById('projectInquiryForm');
+      const btn = document.getElementById('inqSubmitBtn');
+      const errBox = document.getElementById('inqError');
+
+      if (errBox) {
+        errBox.classList.add('hidden');
+        errBox.innerHTML = '';
+      }
+
+      const payload = new URLSearchParams({
+        name: (document.getElementById('inqName').value || '').trim(),
+        email: (document.getElementById('inqEmail').value || '').trim(),
+        scope: document.getElementById('inqScope').value || '',
+        timeline: document.getElementById('inqTimeline').value || '',
+        brief: (document.getElementById('inqBrief').value || '').trim(),
+        website: (document.getElementById('inqWebsite')?.value || '').trim()
+      });
+
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Sending Inquiry...';
+      }
+
+      try {
+        const response = await fetch(CONTACT_ENDPOINT, {
+          method: 'POST',
+          body: payload,
+          redirect: 'follow'
+        });
+
+        let result = null;
+        try {
+          result = await response.json();
+        } catch (_) {
+          result = null;
+        }
+
+        if (!response.ok || (result && result.ok === false)) {
+          throw new Error((result && result.error) || 'Unable to submit right now.');
+        }
+
+        document.getElementById('projectFormWrap').classList.add('hidden');
+        document.getElementById('projectSuccessWrap').classList.remove('hidden');
+        form.reset();
+      } catch (err) {
+        if (errBox) {
+          errBox.innerHTML = 'Something went wrong sending your message. Please try again, or email directly at <a href="mailto:corry.blackburn@gmail.com" class="underline text-white hover:text-[#ff1a75]">corry.blackburn@gmail.com</a>.';
+          errBox.classList.remove('hidden');
+        }
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = 'Send Project Inquiry &rarr;';
+        }
+      }
     }
 
     // ---------- Lightbox ----------
